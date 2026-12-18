@@ -1,0 +1,17 @@
+class Solution:
+    def maxArea(self, heights: List[int]) -> int:
+        # heights where heights[i] = height of ith bar
+        # choose two bars. return max amount of water
+        # max area
+        max_area = 0
+        l, r = 0, len(heights) - 1
+        while l < r:
+            width = r - l
+            area = width * min(heights[l], heights[r])
+            max_area = max(area, max_area)
+            if heights[l] < heights[r]:
+                l += 1
+            else:
+                r -= 1
+        return max_area
+            
