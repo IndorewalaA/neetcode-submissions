@@ -1,0 +1,10 @@
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        # return indices i and j such that nums[i] + num[j] == target
+        pos = {}
+        for i in range(len(nums)):
+            if target - nums[i] in pos:
+                return [pos[target - nums[i]], i]
+            else:
+                pos[nums[i]] = i
+        
